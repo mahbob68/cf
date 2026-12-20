@@ -1,1 +1,55 @@
+name: MyDot Auto Follow & Like Bot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mydot-auto-bot
+  cancel-in-progress: false
+
+jobs:
+  run-mydot-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run MyDot Bot
+        env:
+          MYDOT_USER: ${{ secrets.MYDOT_USER }}
+          MYDOT_PASS: ${{ secrets.MYDOT_PASS }}
+          MYDOT_TARGET: ${{ secrets.MYDOT_TARGET }}
+          MAX_RUN_MINUTES: "20"
+          MAX_ACTIONS_PER_RUN: "0"
+          MIN_FOLLOW_DELAY: "5.0"
+          MAX_FOLLOW_DELAY: "12.0"
+          MIN_SKIP_DELAY: "1.2"
+          MAX_SKIP_DELAY: "3.0"
+          BREAK_EVERY_MIN: "12"
+          BREAK_EVERY_MAX: "18"
+          BREAK_DURATION_MIN: "25"
+          BREAK_DURATION_MAX: "60"
+          PROFILE_VIEW_CHANCE: "0.30"
+        run: python mydot_bot.py
+
+      - name: Save bot history and state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in followed_users.txt liked_dots.txt follow_stats.json bot_state.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+          git diff --staged --quiet || (git commit -m "Update MyDot bot state" && git pull --rebase && git push)
 
