@@ -13,7 +13,7 @@ concurrency:
 jobs:
   run-mydot-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 65
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
           MYDOT_USER: ${{ secrets.MYDOT_USER }}
           MYDOT_PASS: ${{ secrets.MYDOT_PASS }}
           MYDOT_TARGET: ${{ secrets.MYDOT_TARGET }}
-          MAX_RUN_MINUTES: "20"
+          MAX_RUN_MINUTES: "50"
           MAX_ACTIONS_PER_RUN: "0"
           MIN_FOLLOW_DELAY: "5.0"
           MAX_FOLLOW_DELAY: "12.0"
