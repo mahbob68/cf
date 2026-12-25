@@ -1,6 +1,6 @@
 {
   "target_username": "babakzanjani",
-  "next_url_followers": "https://api.mydot.one/mydot/api/v1/auth/babakzanjani/followers/?cursor=cD0yMDI2LTA3LTE1KzEwJTNBMjglM0E0Ny4wNzgxMzUlMkIwMCUzQTAw&page_size=50",
-  "cycle_idx": 0,
+  "next_url_followers": "https://api.mydot.one/mydot/api/v1/auth/babakzanjani/followers/?cursor=cD0yMDI2LTA3LTE1KzEwJTNBMjglM0E0Ni40NDM3NTIlMkIwMCUzQTAw&page_size=50",
+  "cycle_idx": 1,
   "list_idx": 0
 }
